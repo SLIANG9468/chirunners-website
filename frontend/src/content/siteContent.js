@@ -951,7 +951,12 @@ export const CONTENT = {
         ],
         showPhotographers: true,
         photographers: [
-          { name: 'Kenny Qin', photoKey: 'kenny-qin' },
+          {
+            name: 'Kenny Qin',
+            photoKey: 'kenny-qin',
+            videoUrl: 'https://www.youtube.com/watch?v=jzBSKu0ifK8&t=2s',
+            videoLabel: 'Chicago Marathon 2026 Through Kenny’s Lens',
+          },
           {
             name: 'Yun Oldshue',
             photoKey: 'yun-oldshue',
@@ -977,7 +982,6 @@ export const CONTENT = {
         photosButtonLabel: 'View photos: face search · bib search · instant download →',
         photosButtonSubLabel: 'Race, carb-loading dinner and volunteer photos',
         photosButtonUrl: 'https://chirunners.photohawk.com/galleries/2026chicagomarathon',
-        photosButtonNote: 'Face and bib-number photo search will end on November 5, 2026.',
         downloadHelp: {
           heading: 'Watch this video to learn how to download full-resolution photos.',
           body: 'If every photo you download is under 1 MB, you’re probably not using the right download option — please follow the steps in the video and download again.',
@@ -2523,7 +2527,12 @@ export const CONTENT = {
         ],
         showPhotographers: true,
         photographers: [
-          { name: '风城网事', photoKey: 'kenny-qin' },
+          {
+            name: '风城网事',
+            photoKey: 'kenny-qin',
+            videoUrl: 'https://www.youtube.com/watch?v=jzBSKu0ifK8&t=2s',
+            videoLabel: '镜头里的芝马2026',
+          },
           {
             name: '章运',
             photoKey: 'yun-oldshue',
@@ -2549,7 +2558,6 @@ export const CONTENT = {
         photosButtonLabel: '查看照片：人脸识别 · Bib 号码识别 · 即刻下载 →',
         photosButtonSubLabel: '比赛、加碳会、义工照片',
         photosButtonUrl: 'https://chirunners.photohawk.com/galleries/2026chicagomarathon',
-        photosButtonNote: '人脸识别和 Bib 号码识别功能将于 2026 年 11 月 5 日结束。',
         downloadHelp: {
           heading: '请观看以下视频，了解如何下载高清原图。',
           body: '如果您下载的照片文件大小都在 1 MB 以下，说明您可能没有使用正确的下载方式，请参考视频中的操作步骤重新下载。',

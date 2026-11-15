@@ -40,6 +40,21 @@ export default function PhotographerGrid({ photographers, websiteLabel }) {
                 Instagram
               </a>
             ) : null}
+            {photographer.videoUrl ? (
+              <div className="mt-2">
+                <a
+                  href={photographer.videoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block text-sm font-medium text-chi-red underline decoration-1 underline-offset-2 hover:text-chi-red-hover"
+                >
+                  ▶ {photographer.videoLabel}
+                </a>
+                {photographer.videoDescription ? (
+                  <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{photographer.videoDescription}</p>
+                ) : null}
+              </div>
+            ) : null}
           </div>
         </div>
       ))}
