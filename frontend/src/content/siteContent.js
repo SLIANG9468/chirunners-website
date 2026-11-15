@@ -985,7 +985,7 @@ export const CONTENT = {
         downloadHelp: {
           heading: 'Watch this video to learn how to download full-resolution photos.',
           body: 'If every photo you download is under 1 MB, you’re probably not using the right download option — please follow the steps in the video and download again.',
-          video: { type: 'hls', src: 'https://videos.smugmug.com/photos/i-4J6SBCZ/0/MRFmdGKLrqhsMCTfqGDxZsMZk4r2rDLzBb4pnstbW/SMIL/4J6SBCZ.smil/master.m3u8' },
+          video: { type: 'hls', src: 'https://videos.smugmug.com/photos/i-8kHpPGn/0/NLxTFg7j2z7QxccptD8TcWZd67J2JZJLq4PJmmCNF/SMIL/8kHpPGn.smil/master.m3u8' },
         },
       },
       photosPage: {
