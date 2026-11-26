@@ -1,5 +1,5 @@
 import L, { divIcon } from 'leaflet'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { MapContainer, Marker, Popup, TileLayer } from 'react-leaflet'
 import { absMediaUrl, apiUrl } from '../apiBase'
 
@@ -260,6 +260,54 @@ function CityPopup({ location, copy, language, popupKind = 'checkin' }) {
   )
 }
 
+function AutoplayVideo({ videoId, label, soundOnLabel, soundOffLabel }) {
+  const iframeRef = useRef(null)
+  const [muted, setMuted] = useState(true)
+
+  function toggleSound() {
+    const func = muted ? 'unMute' : 'mute'
+    iframeRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ event: 'command', func, args: [] }),
+      'https://www.youtube.com',
+    )
+    setMuted(!muted)
+  }
+
+  const params = new URLSearchParams({
+    autoplay: '1',
+    mute: '1',
+    playsinline: '1',
+    controls: '0',
+    modestbranding: '1',
+    rel: '0',
+    iv_load_policy: '3',
+    disablekb: '1',
+    loop: '1',
+    playlist: videoId,
+    enablejsapi: '1',
+  })
+
+  return (
+    <div className="checkinsVideoFrame">
+      <iframe
+        ref={iframeRef}
+        src={`https://www.youtube.com/embed/${videoId}?${params}`}
+        title={label}
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowFullScreen
+      />
+      <button
+        type="button"
+        className="checkinsVideoSound"
+        onClick={toggleSound}
+        aria-label={muted ? soundOnLabel : soundOffLabel}
+      >
+        {muted ? '🔇' : '🔊'}
+      </button>
+    </div>
+  )
+}
+
 export default function ChiHasBeenHerePage({ copy, language }) {
   const [locations, setLocations] = useState([])
   const [isLoading, setIsLoading] = useState(true)
@@ -313,7 +361,18 @@ export default function ChiHasBeenHerePage({ copy, language }) {
     <main className="siteMain">
       <section className="section">
         <h2>{copy.checkinsTitle}</h2>
-        <p className="muted">{copy.checkinsSubtitle}</p>
+        <p className="checkinsTagline">{copy.checkinsTagline}</p>
+        <div className="checkinsVideo" lang={language === 'zh' ? 'zh-CN' : 'en'}>
+          <p>{copy.checkinsVideoText}</p>
+          <div className="checkinsVideoSide">
+            <AutoplayVideo
+              videoId={copy.checkinsVideoId}
+              label={copy.checkinsVideoLabel}
+              soundOnLabel={copy.checkinsVideoSoundOn}
+              soundOffLabel={copy.checkinsVideoSoundOff}
+            />
+          </div>
+        </div>
         {isLoading ? <p>{copy.checkinsLoading}</p> : null}
         {!isLoading && error ? <p className="errorText">{error}</p> : null}
         {!isLoading && !error && locations.length === 0 ? <p>{copy.checkinsNoData}</p> : null}
@@ -355,6 +414,7 @@ export default function ChiHasBeenHerePage({ copy, language }) {
             </MapContainer>
           </div>
         ) : null}
+        <p className="checkinsMapNote">{copy.checkinsSubtitle}</p>
         <div className="checkinsIntro" lang={language === 'zh' ? 'zh-CN' : 'en'}>
           {copy.checkinsIntroLines.map((line, idx) => (
             <p
@@ -372,7 +432,7 @@ export default function ChiHasBeenHerePage({ copy, language }) {
           {copy.checkinsFaq.map((item) => (
             <details key={item.q} className="faqDetails">
               <summary>{item.q}</summary>
-              <p>
+              <p style={{ whiteSpace: 'pre-line' }}>
                 {item.a.split('admin@chirunners.org').map((part, idx, parts) => (
                   <span key={idx}>
                     {part}
